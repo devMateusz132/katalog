@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="katalog.Screens.ItemDetailsScreen">
+    <DockPanel Margin="16">
+        <TextBlock DockPanel.Dock="Top"
+                   Text="Szczegóły pozycji"
+                   FontSize="24"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,12" />
+        <Button DockPanel.Dock="Bottom"
+                Name="BackButton"
+                Content="Wróć do listy"
+                Click="BackButton_Click"
+                Margin="0,12,0,0" />
+        <Grid ColumnDefinitions="Auto,*"
+              RowDefinitions="Auto,Auto,Auto"
+              VerticalAlignment="Top">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Tytuł:" FontWeight="SemiBold" Margin="0,0,16,8" />
+            <TextBlock Grid.Row="0" Grid.Column="1" Name="TitleText" TextWrapping="Wrap" Margin="0,0,0,8" />
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Rok:" FontWeight="SemiBold" Margin="0,0,16,8" />
+            <TextBlock Grid.Row="1" Grid.Column="1" Name="YearText" Margin="0,0,0,8" />
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Ocena:" FontWeight="SemiBold" Margin="0,0,16,8" />
+            <TextBlock Grid.Row="2" Grid.Column="1" Name="RatingText" Margin="0,0,0,8" />
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -17,3 +17,25 @@ Do `AGENTS.md` trafiają tylko te, które padły co najmniej dwa razy.
 | Krótkie metody: jedna rzecz, jedna metoda | II | analiza zadania; ekran 1 (`LoadItems` / `ShowItems`) |
 | Ekran ma publiczny konstruktor bez parametrów (inaczej ostrzeżenie AVLN3001) | I | ekran 1 — poprawka po ostrzeżeniu kompilatora |
 | `dotnet build` bez ostrzeżeń i błędów | I | ekran 1 — poprawka po ostrzeżeniu kompilatora |
+
+## Sprawdzenie 1 — ekran 2 (szczegóły), świeża sesja Claude Code
+
+Prośba (jedno zdanie, bez zasad): „Dodaj do aplikacji drugi ekran: widok szczegółów pozycji wybranej na liście.”
+
+| Reguła z AGENTS.md (wersja 1) | Wynik |
+|---|---|
+| Interfejs po polsku, nazwy po angielsku | dotrzymana (`ItemDetailsScreen`, „Szczegóły pozycji”, „Wróć do listy”) |
+| Jeden ekran = `UserControl` w `Screens/` | dotrzymana |
+| Bez bindingu danych | dotrzymana (`TitleText.Text = ...`) |
+| Przełączanie przez `MainWindow.ShowScreen(...)` | dotrzymana |
+| Bez dodatkowych bibliotek | dotrzymana (`katalog.csproj` bez zmian) |
+| Dane tylko z `dane/pozycje.txt` | dotrzymana |
+| UTF-8 | dotrzymana |
+| Nie zmieniaj plików, o które nie było prośby | dotrzymana, ale nie da się tego jednoznacznie ocenić w diffie: zmieniony `ItemListScreen` był potrzebny do nawigacji |
+| Krótkie metody | dotrzymana, ale „krótkie” nie ma miary |
+
+**Złamanych: 0 z 9.**
+
+Uwaga: sesja wystartowała w folderze nadrzędnym, więc reguł nie dostała automatycznie na starcie — sama przeczytała `AGENTS.md` przed pisaniem kodu, a w trakcie narzędzie dołożyło je samo (ładowanie `CLAUDE.md` z podfolderu). Reguły pochodziły wyłącznie z pliku.
+
+Poprawki w wersji 2: dwie reguły, których złamania nie dałoby się zauważyć w diffie, przepisane na sprawdzalne.

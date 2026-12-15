@@ -10,6 +10,14 @@
         <TextBlock DockPanel.Dock="Bottom"
                    Name="StatusText"
                    Margin="0,12,0,0" />
-        <ListBox Name="ItemsList" />
+        <Button DockPanel.Dock="Bottom"
+                Name="DetailsButton"
+                Content="Pokaż szczegóły"
+                IsEnabled="False"
+                Click="DetailsButton_Click"
+                Margin="0,12,0,0" />
+        <ListBox Name="ItemsList"
+                 SelectionChanged="ItemsList_SelectionChanged"
+                 DoubleTapped="ItemsList_DoubleTapped" />
     </DockPanel>
 </UserControl>

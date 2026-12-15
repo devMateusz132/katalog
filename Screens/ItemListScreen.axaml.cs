@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.IO;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 
 namespace katalog.Screens;
 
@@ -36,5 +38,33 @@ public partial class ItemListScreen : UserControl
             ItemsList.Items.Add(item.ToString());
         }
         StatusText.Text = $"Wczytano pozycji: {_items.Count}";
+    }
+
+    private void ItemsList_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        DetailsButton.IsEnabled = ItemsList.SelectedIndex >= 0;
+    }
+
+    private void DetailsButton_Click(object? sender, RoutedEventArgs e)
+    {
+        ShowSelectedItemDetails();
+    }
+
+    private void ItemsList_DoubleTapped(object? sender, TappedEventArgs e)
+    {
+        ShowSelectedItemDetails();
+    }
+
+    private void ShowSelectedItemDetails()
+    {
+        var index = ItemsList.SelectedIndex;
+        if (index < 0 || index >= _items.Count)
+        {
+            return;
+        }
+        if (TopLevel.GetTopLevel(this) is MainWindow window)
+        {
+            window.ShowScreen(new ItemDetailsScreen(_items[index]));
+        }
     }
 }
