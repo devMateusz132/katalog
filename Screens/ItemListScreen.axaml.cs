@@ -50,6 +50,14 @@ public partial class ItemListScreen : UserControl
         ShowSelectedItemDetails();
     }
 
+    private void AddButton_Click(object? sender, RoutedEventArgs e)
+    {
+        if (TopLevel.GetTopLevel(this) is MainWindow window)
+        {
+            window.ShowScreen(new AddItemScreen());
+        }
+    }
+
     private void ItemsList_DoubleTapped(object? sender, TappedEventArgs e)
     {
         ShowSelectedItemDetails();

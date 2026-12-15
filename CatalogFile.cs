@@ -22,6 +22,24 @@ public static class CatalogFile
         return items;
     }
 
+    public static void Append(CatalogItem item)
+    {
+        var prefix = NeedsLineBreak() ? "\n" : "";
+        File.AppendAllText(FilePath, prefix + item.ToLine() + "\n", new UTF8Encoding(false));
+    }
+
+    private static bool NeedsLineBreak()
+    {
+        var file = new FileInfo(FilePath);
+        if (!file.Exists || file.Length == 0)
+        {
+            return false;
+        }
+        using var stream = file.OpenRead();
+        stream.Seek(-1, SeekOrigin.End);
+        return stream.ReadByte() != '\n';
+    }
+
     private static CatalogItem? ParseLine(string line)
     {
         var parts = line.Split(';');
