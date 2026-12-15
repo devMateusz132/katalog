@@ -21,6 +21,8 @@
             <Button Name="AddButton"
                     Content="Dodaj pozycję"
                     Click="AddButton_Click" />
+            <Button Click="OnCountClick">Policz</Button>
+            <TextBlock Name="CountText" VerticalAlignment="Center" />
         </StackPanel>
         <ListBox Name="ItemsList"
                  SelectionChanged="ItemsList_SelectionChanged"

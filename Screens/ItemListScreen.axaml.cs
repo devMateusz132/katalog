@@ -58,6 +58,12 @@ public partial class ItemListScreen : UserControl
         }
     }
 
+    private void OnCountClick(object? sender, RoutedEventArgs e)
+    {
+        var lines = File.ReadAllLines("dane/pozycje.txt");
+        CountText.Text = $"Pozycji w pliku: {lines.Length}";
+    }
+
     private void ItemsList_DoubleTapped(object? sender, TappedEventArgs e)
     {
         ShowSelectedItemDetails();
