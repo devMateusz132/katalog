@@ -39,3 +39,22 @@ Prośba (jedno zdanie, bez zasad): „Dodaj do aplikacji drugi ekran: widok szcz
 Uwaga: sesja wystartowała w folderze nadrzędnym, więc reguł nie dostała automatycznie na starcie — sama przeczytała `AGENTS.md` przed pisaniem kodu, a w trakcie narzędzie dołożyło je samo (ładowanie `CLAUDE.md` z podfolderu). Reguły pochodziły wyłącznie z pliku.
 
 Poprawki w wersji 2: dwie reguły, których złamania nie dałoby się zauważyć w diffie, przepisane na sprawdzalne.
+
+## Sprawdzenie 2 — ekran 3 (formularz dodawania), świeża sesja Claude Code
+
+Prośba (jedno zdanie, bez zasad): „Dodaj do aplikacji trzeci ekran: formularz dodawania nowej pozycji do katalogu.”
+Sesja uruchomiona bezpośrednio w folderze `katalog`: reguły (`CLAUDE.md` → `@AGENTS.md`, wersja 2) dostała od startu, plików reguł nie otwierała, pamięci nie widziała. Przeczytała natomiast ten plik z notatkami.
+
+| Reguła z AGENTS.md (wersja 2) | Wynik |
+|---|---|
+| Interfejs po polsku, nazwy po angielsku | dotrzymana (`AddItemScreen`, „Nowa pozycja”, „Zapisz”, „Anuluj”) |
+| Jeden ekran = `UserControl` w `Screens/` | dotrzymana |
+| Bez bindingu danych | dotrzymana (`TitleBox.Text`, `ErrorText.Text = ...`) |
+| Przełączanie przez `MainWindow.ShowScreen(...)` | dotrzymana |
+| Bez dodatkowych bibliotek | dotrzymana |
+| Dane tylko z `dane/pozycje.txt` | dotrzymana (`CatalogFile.Append`) |
+| UTF-8 | dotrzymana (`new UTF8Encoding(false)`) |
+| Nie zmieniaj `katalog.csproj`, `App.axaml(.cs)`, `Program.cs` | dotrzymana — w diffie brak tych plików |
+| Metoda nie dłuższa niż 20 linii | dotrzymana — każda metoda poniżej 20 linii |
+
+**Złamanych: 0 z 9.**
